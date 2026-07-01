@@ -1,0 +1,71 @@
+version: '3'
+
+services:
+  
+  servidor1:
+    build:
+      context: ./servidor1/formulario
+      dockerfile: Dockerfile
+    container_name: servidor1taller
+    ports:
+      - 8081:5000
+    depends_on:
+      - mysql_principal
+
+  mysql_principal:
+    container_name: Maestro
+    image: mysql:8.0
+    ports:
+      - 3306:3306
+    command: --server-id=1 --log-bin=mysql-bin --binlog-do-db=replica
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: replica
+    volumes:
+      - master_datos:/var/lib/mysql
+
+  servidor2:
+    build:
+      context: ./servidor2/formulario
+      dockerfile: Dockerfile
+    container_name: servidor2taller
+    ports:
+      - 8082:5000
+    depends_on:
+      - mysql_secundario
+
+  mysql_secundario:
+    container_name: Esclavo
+    image: mysql:8.0
+    ports:
+      - 3307:3306
+    command: --server-id=2 --log-bin=mysql-bin --binlog-do-db=replica
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: replica
+    volumes:
+      - slave_datos:/var/lib/mysql
+
+  phpmyadmin:
+    container_name: phpmyadminRepl
+    image: phpmyadmin:latest
+    ports:
+      - 8080:80
+    environment:
+      PMA_HOSTS: "mysql_principal, mysql_secundario"
+      PMA_ARBITRARY: 1 
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: nginx_taller
+    ports:
+      - 8083:80
+    depends_on:
+      - servidor1
+      - servidor2
+
+volumes:
+  master_datos:
+  slave_datos:

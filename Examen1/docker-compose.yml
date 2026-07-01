@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  servidor:
+    build:
+      context: .
+      dockerfile: Dockerfile.servidor
+    container_name: servidorPeli
+    ports:
+      - "8000:8000"
+
+  cliente:
+    build:
+      context: .
+      dockerfile: Dockerfile.cliente
+    container_name: clientePeli
+    depends_on:
+      - servidor

@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  calculadora:
+    build:
+      context: ./calculadora
+      dockerfile: Dockerfile
+    container_name: calculadora
+    ports:
+      - 5000:5000
+    depends_on:
+      - suma
+      - resta
+      - multiplicacion
+      - division
+
+  suma:
+    build:
+      context: ./suma
+      dockerfile: Dockerfile
+    container_name: suma
+
+  resta:
+    build:
+      context: ./resta
+      dockerfile: Dockerfile
+    container_name: resta
+
+  multiplicacion:
+    build:
+      context: ./multiplicacion
+      dockerfile: Dockerfile
+    container_name: multiplicacion
+    
+  division:
+    build:
+      context: ./division
+      dockerfile: Dockerfile
+    container_name: division

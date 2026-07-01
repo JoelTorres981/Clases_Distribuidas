@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  apache:
+    image: httpd:latest
+    container_name: apache1
+    ports:
+      - 5004:80
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin1
+    ports:
+      - 5005:80
+    
+  nginx:
+    image: nginx:latest
+    container_name: nginx1
+    ports:
+      - 5006:80
+    networks:
+      - red1
+    volumes:
+      - ./datos:/usr/share/nginx/html
+
+  python:
+    build:
+      context: . #esta en la misma carpeta
+      dockerfile: Dockerfile #nombre del dockerfile
+    container_name: python1
+    ports:
+      - 5007:5000
+    networks:
+      - red1
+
+networks:
+  red1:
+
+volumes:
+  datos:

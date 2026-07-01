@@ -1,0 +1,9 @@
+#imagen del proyecto
+# Especifica la imagen y la version
+FROM python:latest
+
+# Copia archivo al contenedor
+COPY  cliente01.py .
+
+# Ejecutar
+CMD ["python", "cliente01.py"]
