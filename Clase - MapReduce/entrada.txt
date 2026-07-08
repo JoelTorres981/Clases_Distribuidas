@@ -1,0 +1,6 @@
+Joel Torres
+Estudiante de la materia de aplicaciones distribuidas
+Desarrollo de software
+A lo largo de mi trayectoria académica y profesional, he gestionado el ciclo de vida completo de diversas 
+aplicaciones utilizando frameworks como React, Node.js, Ionic, Angular y Flutter. Mi enfoque no solo se centra en construir interfaces de usuario intuitivas y eficientes,
+sino en asegurar que la capa de datos y los servicios backend soporten cargas de trabajo exigentes y mantengan una alta disponibilidad.

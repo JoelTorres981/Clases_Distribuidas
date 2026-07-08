@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Soporte de TI - Reporte de Fallos</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 40px; }
+        .container { max-width: 500px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin: auto; }
+        h2 { color: #333; text-align: center; }
+        label { display: block; margin: 10px 0 5px; font-weight: bold; }
+        input, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 10px; background-color: #0056b3; color: white; border: none; border-radius: 4px; margin-top: 15px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #004085; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Registro de Incidentes TI</h2>
+        <form action="/enviar" method="POST">
+            <label>Nombre del Usuario:</label>
+            <input type="text" name="usuario" required placeholder="Ej. Joel Torres">
+
+            <label>Código del Equipo:</label>
+            <input type="text" name="equipo" required placeholder="Ej. LPT-9942">
+
+            <label>Descripción del Problema:</label>
+            <textarea name="descripcion" rows="4" required placeholder="Detalle el fallo aquí..."></textarea>
+
+            <button type="submit">Enviar Reporte</button>
+        </form>
+    </div>
+</body>
+</html>

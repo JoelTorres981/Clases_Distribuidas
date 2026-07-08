@@ -1,0 +1,2 @@
+suario intuitivas y eficientes,
+sino en asegurar que la capa de datos y los servicios backend soporten cargas de trabajo exigentes y mantengan una alta disponibilidad.
